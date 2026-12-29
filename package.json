@@ -2,7 +2,7 @@
   "name": "pepehtube",
   "productName": "PepehTube",
   "description": "Client YouTube perso, fork de FreeTube Android",
-  "version": "0.26.0",
+  "version": "0.26.1",
   "license": "AGPL-3.0-or-later",
   "main": "./dist/main.js",
   "private": true,
