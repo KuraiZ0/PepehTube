@@ -39,3 +39,24 @@ jobs:
         with:
           name: PepehTube-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g pnpm@10
+      - run: pnpm install --frozen-lockfile
+      # bsdtar sert à fabriquer le paquet Arch
+      - run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+      - name: Compiler l'application PC
+        run: pnpm run pack
+      - name: Créer le paquet Arch
+        run: node _scripts/buildArch.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepehTube-linux
+          path: build/*.pacman
+          if-no-files-found: error
