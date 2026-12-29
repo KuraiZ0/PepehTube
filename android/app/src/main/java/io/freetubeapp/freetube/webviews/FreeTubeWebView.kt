@@ -9,12 +9,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import io.freetubeapp.freetube.R
 import io.freetubeapp.freetube.activities.FreeTubeActivity
+import io.freetubeapp.freetube.helpers.SabrProxy
 import io.freetubeapp.freetube.helpers.WindowInsetsControllerWrapper
 import io.freetubeapp.freetube.helpers.spoofDesktopUserAgent
 import io.freetubeapp.freetube.javascript.FreeTubeJavaScriptInterface
@@ -55,7 +57,17 @@ class FreeTubeWebView (
     // allow playlist ▶auto-play in background
     settings.mediaPlaybackRequiresUserGesture = false
 
+    // read on the main thread: requests are intercepted on another one
+    val userAgent = settings.userAgentString
+
     webViewClient = object: WebViewClient() {
+      override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
+        val url = request?.url
+        if (url?.host == SabrProxy.HOST && request.method == "GET") {
+          return SabrProxy.handle(url.lastPathSegment ?: "", userAgent)
+        }
+        return super.shouldInterceptRequest(view, request)
+      }
       override fun onPageFinished(view: WebView?, url: String?) {
         context.state.currentPage = url
         super.onPageFinished(view, url)

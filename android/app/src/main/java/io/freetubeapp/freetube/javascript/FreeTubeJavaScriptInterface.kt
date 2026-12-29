@@ -9,6 +9,7 @@ import androidx.documentfile.provider.DocumentFile
 import io.freetubeapp.freetube.activities.FreeTubeActivity
 import io.freetubeapp.freetube.helpers.MediaSessionFacade
 import io.freetubeapp.freetube.helpers.Promise
+import io.freetubeapp.freetube.helpers.SabrProxy
 import io.freetubeapp.freetube.helpers.WriteMode
 import io.freetubeapp.freetube.helpers.getDataDirectory
 import io.freetubeapp.freetube.helpers.getFileName
@@ -43,6 +44,11 @@ class FreeTubeJavaScriptInterface(
     }
   )
   val jsCommunicator: AsyncJSCommunicator = AsyncJSCommunicator(webView)
+
+  @JavascriptInterface
+  fun prepareSabrRequest(url: String, base64Body: String): String {
+    return SabrProxy.prepare(url, base64Body)
+  }
 
   // region Media Notifications
   /**

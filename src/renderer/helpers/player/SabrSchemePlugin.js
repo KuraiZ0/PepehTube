@@ -1,4 +1,5 @@
-import { base64ToU8, concatenateChunks, EventEmitterLike, MAX_INT32_VALUE } from 'googlevideo/utils'
+import android from 'android'
+import { base64ToU8, concatenateChunks, EventEmitterLike, MAX_INT32_VALUE, u8ToBase64 } from 'googlevideo/utils'
 import { CompositeBuffer, UmpReader } from 'googlevideo/ump'
 import {
   UMPPartId,
@@ -20,6 +21,18 @@ import { deepCopy } from '../utils'
 
 const AbortableOperation = shaka.util.AbortableOperation
 const ShakaError = shaka.util.Error
+
+/**
+ * Android: the WebView would send `Origin: null`, which YouTube can refuse (403).
+ * So the app sends the request itself, with the same headers as the desktop app.
+ * @param {string} url
+ * @param {RequestInit} init
+ */
+function androidSabrFetch(url, init) {
+  const id = android.prepareSabrRequest(url, u8ToBase64(init.body))
+
+  return fetch(`https://sabr.pepehtube.invalid/${id}`, { signal: init.signal })
+}
 
 /**
  * @typedef OperationInputs
@@ -337,7 +350,9 @@ async function doRequest(
 
     const sabrURL = new URL(currentState.sabrStreamState.sabrUrl)
     sabrURL.searchParams.set('rn', String(currentState.sabrStreamState.requestNumber++))
-    response = await fetch(sabrURL.toString(), currentState.requestInit)
+    response = process.env.IS_ANDROID
+      ? await androidSabrFetch(sabrURL.toString(), currentState.requestInit)
+      : await fetch(sabrURL.toString(), currentState.requestInit)
 
     operationInputs.headersReceived({})
 
