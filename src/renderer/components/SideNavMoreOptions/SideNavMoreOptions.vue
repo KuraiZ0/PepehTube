@@ -30,30 +30,6 @@
       class="moreOptionContainer"
     >
       <router-link
-        class="navOption mobileHidden"
-        :title="$t('Channels.Channels')"
-        :aria-label="hideLabelsSideBar ? $t('Channels.Channels') : null"
-        to="/subscribedchannels"
-        @click="closeMenu"
-      >
-        <div
-          class="thumbnailContainer"
-        >
-          <FontAwesomeIcon
-            :icon="['fas', 'user-check']"
-            class="navIcon"
-            :class="applyNavIconExpand"
-          />
-        </div>
-        <p
-          v-if="!hideLabelsSideBar"
-          id="channelLabel"
-          class="navLabel"
-        >
-          {{ $t("Channels.Channels") }}
-        </p>
-      </router-link>
-      <router-link
         v-if=" SUPPORTS_LOCAL_API && trendingVisible"
         class="navOption"
         :title="$t('Trending.Trending')"

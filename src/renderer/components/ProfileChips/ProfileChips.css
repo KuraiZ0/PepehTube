@@ -1,0 +1,30 @@
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-block: 8px;
+  scrollbar-width: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  min-block-size: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--search-bar-color);
+  color: var(--primary-text-color);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chip.active {
+  background-color: var(--primary-color);
+  color: var(--text-with-main-color);
+  font-weight: bold;
+}

@@ -113,3 +113,29 @@
     margin-block-start: auto;
   }
 }
+
+/* Mini-fenêtre Android : seul le lecteur reste visible */
+:global(body.androidPip) {
+  overflow: hidden;
+}
+
+:global(body.androidPip .topNav),
+:global(body.androidPip .sideNav),
+:global(body.androidPip .shaka-controls-container) {
+  display: none !important;
+}
+
+:global(body.androidPip .ftVideoPlayer) {
+  position: fixed !important;
+  inset: 0;
+  z-index: 1000;
+  inline-size: 100vw !important;
+  block-size: 100vh !important;
+  max-inline-size: none !important;
+  background-color: #000;
+}
+
+:global(body.androidPip .ftVideoPlayer > .player) {
+  inline-size: 100%;
+  block-size: 100%;
+}

@@ -12,13 +12,13 @@
         class="navOption topNavOption mobileShow "
         role="button"
         to="/subscriptions"
-        :title="$t('Subscriptions.Subscriptions')"
+        :title="$t('Channel.Home.Home')"
       >
         <div
           class="thumbnailContainer"
         >
           <FontAwesomeIcon
-            :icon="['fas', 'rss']"
+            :icon="['fas', 'house']"
             class="navIcon"
             :class="applyNavIconExpand"
           />
@@ -26,11 +26,11 @@
         <p
           class="navLabel"
         >
-          {{ $t("Subscriptions.Subscriptions") }}
+          {{ $t("Channel.Home.Home") }}
         </p>
       </router-link>
       <router-link
-        class="navOption mobileHidden"
+        class="navOption mobileShow"
         role="button"
         to="/subscribedchannels"
         :title="$t('Channels.Channels')"
@@ -116,7 +116,6 @@
           {{ $t("Playlists") }}
         </p>
       </router-link>
-      <SideNavMoreOptions />
       <router-link
         class="navOption mobileShow"
         role="button"
@@ -138,9 +137,10 @@
           {{ $t("History.History") }}
         </p>
       </router-link>
+      <SideNavMoreOptions />
       <hr>
       <router-link
-        class="navOption mobileShow smallMobileOnlyHidden"
+        class="navOption mobileHidden"
         role="button"
         to="/settings"
         :title="settingsTitle"

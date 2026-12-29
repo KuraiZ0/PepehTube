@@ -16,7 +16,7 @@ export function getConsoleLogs() {
   return JSON.parse(android.getLogs())
 }
 
-const REPO_ID = 'MarmadileManteater/FreetubeAndroid'
+const REPO_ID = 'KuraiZ0/PepehTube'
 
 /**
  * @typedef ChangeLog

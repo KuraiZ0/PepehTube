@@ -1,8 +1,10 @@
 package io.freetubeapp.freetube
 
+import android.app.PictureInPictureParams
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.util.Rational
 import android.view.WindowManager
 import io.freetubeapp.freetube.activities.FreeTubeActivity
 import io.freetubeapp.freetube.databinding.ActivityMainBinding
@@ -72,6 +74,31 @@ class MainActivity: FreeTubeActivity() {
     if (url != null) {
       webView.dispatchEvent("youtube-link", "link", url)
     }
+  }
+
+  /**
+   * L'utilisateur quitte l'app : si une vidéo tourne, on passe en mini-fenêtre (PiP).
+   * `keepScreenOn` vaut true uniquement pendant la lecture.
+   */
+  override fun onUserLeaveHint() {
+    super.onUserLeaveHint()
+    val isWatching = webView.url?.contains("#/watch/") == true
+    if (isWatching && state.keepScreenOn) {
+      try {
+        enterPictureInPictureMode(
+          PictureInPictureParams.Builder()
+            .setAspectRatio(Rational(16, 9))
+            .build()
+        )
+      } catch (ex: IllegalStateException) {
+        // PiP non supporté ou désactivé : la lecture continue en arrière-plan
+      }
+    }
+  }
+
+  override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+    super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+    webView.dispatchEvent(if (isInPictureInPictureMode) "pip-start" else "pip-end")
   }
 
   override fun onPause() {

@@ -38,6 +38,13 @@ const getters = {
   },
 }
 
+// Profils créés au premier lancement
+const STARTER_PROFILES = [
+  { _id: 'cyber', name: 'Cyber', bgColor: '#A6E3A1', textColor: '#000000', subscriptions: [] },
+  { _id: '42', name: '42', bgColor: '#89B4FA', textColor: '#000000', subscriptions: [] },
+  { _id: 'anime', name: 'Anime', bgColor: '#F5C2E7', textColor: '#000000', subscriptions: [] }
+]
+
 const collator = new Intl.Collator(undefined, {
   usage: 'sort',
   caseFirst: 'upper',
@@ -80,8 +87,11 @@ const actions = {
       }
 
       try {
-        await DBProfileHandlers.create(defaultProfile)
-        commit('setProfileList', [defaultProfile])
+        const newProfiles = [defaultProfile, ...deepCopy(STARTER_PROFILES)]
+        for (const profile of newProfiles) {
+          await DBProfileHandlers.create(profile)
+        }
+        commit('setProfileList', newProfiles.sort(profileSort))
       } catch (errMessage) {
         console.error(errMessage)
       }

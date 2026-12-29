@@ -11,7 +11,6 @@
   align-content: center;
   align-items: center;
   background-color: var(--card-bg-color);
-  box-shadow: 0 2px 1px 0 var(--primary-shadow-color);
   display: flex;
   block-size: 60px;
   inset-inline: 0;
@@ -145,6 +144,7 @@
     display: flex;
     padding-block: 0;
     padding-inline: 10px 25px;
+    text-decoration: none;
 
     &:hover {
       background-color: var(--side-nav-hover-color);
@@ -165,38 +165,22 @@
       }
     }
 
-    .logoIcon {
-      background-image: var(--logo-icon);
-      background-position: right top;
-      background-repeat: no-repeat;
-      background-size: 25px;
-      block-size: 25px;
-      inline-size: 25px;
+    .logoName {
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: -0.3px;
+      color: var(--primary-color);
 
       @include top-nav-is-colored {
-        background-image: var(--logo-icon-bar-color);
+        color: inherit;
       }
     }
+  }
+}
 
-    .logoText {
-      background-image: var(--logo-text);
-      background-position: right top;
-      background-repeat: no-repeat;
-      background-size: 100px;
-      block-size: 40px;
-      margin-inline-start: 5px;
-      position: relative;
-      inset-block-start: -3px;
-      inline-size: 100px;
-
-      @media only screen and (width <= 680px) {
-        display: none;
-      }
-
-      @include top-nav-is-colored {
-        background-image: var(--logo-text-bar-color);
-      }
-    }
+.forwardButton {
+  @media only screen and (width <= 680px) {
+    display: none;
   }
 }
 

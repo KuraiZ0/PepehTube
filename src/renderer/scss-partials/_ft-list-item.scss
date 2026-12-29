@@ -94,6 +94,7 @@ $grid-mode-grab-bar-padding: 1em;
     .thumbnailLink {
       display: flex;
       overflow: hidden;
+      border-radius: 10px;
     }
 
     .thumbnailImage {
@@ -168,7 +169,8 @@ $grid-mode-grab-bar-padding: 1em;
     .watchedProgressBar {
       place-self: flex-end stretch;
       background-color: var(--primary-color);
-      block-size: 2px;
+      block-size: 4px;
+      border-radius: 2px;
       z-index: 2;
     }
 
@@ -385,7 +387,9 @@ $grid-mode-grab-bar-padding: 1em;
     }
 
     .title {
-      font-size: 18px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.35;
     }
 
     .infoLine {

@@ -69,6 +69,10 @@ const LOCALE_MAPPINGS = new Map(process.env.SHAKA_LOCALE_MAPPINGS)
 
 let [onAppPause, onAppResume] = [() => {}, () => {}]
 
+// Mini-fenêtre Android : la classe agrandit le lecteur sur toute la fenêtre
+const onPipStart = () => document.body.classList.add('androidPip')
+const onPipEnd = () => document.body.classList.remove('androidPip')
+
 export default defineComponent({
   name: 'FtShakaVideoPlayer',
   props: {
@@ -334,6 +338,8 @@ export default defineComponent({
     window.addEventListener('app-pause', onAppPause)
 
     window.addEventListener('app-resume', onAppResume)
+    window.addEventListener('pip-start', onPipStart)
+    window.addEventListener('pip-end', onPipEnd)
 
     const seekingIsPossible = computed(() => {
       if (props.manifestMimeType !== 'application/x-mpegurl') {
@@ -3519,5 +3525,8 @@ export default defineComponent({
   unmounted: function () {
     window.removeEventListener('app-pause', onAppPause)
     window.removeEventListener('app-resume', onAppResume)
+    window.removeEventListener('pip-start', onPipStart)
+    window.removeEventListener('pip-end', onPipEnd)
+    onPipEnd()
   }
 })

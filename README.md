@@ -1,3 +1,14 @@
+# PepehTube
+
+Client YouTube perso pour Android et PC.
+Fork modifié de [FreeTube Android](https://github.com/MarmadileManteater/FreeTubeAndroid) (décembre 2026), licence AGPL-3.0.
+
+Changements : nouvelle interface, profils en haut de l'accueil, Shorts masqués, SponsorBlock activé, mini-fenêtre Android.
+
+L'APK est créé par GitHub : onglet **Actions**, puis **APK PepehTube**.
+
+---
+
 <p align="center" >
  <img src="https://docs.freetubeapp.io/images/logoColor.png" width=500 align="center" alt="FreeTube Logo">
 </p>

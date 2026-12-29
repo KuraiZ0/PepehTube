@@ -1,0 +1,41 @@
+name: APK PepehTube
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ pepehtube ]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g pnpm@10
+      - run: pnpm install --frozen-lockfile
+      - name: Compiler l'interface
+        run: pnpm run pack:android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      # Même clé à chaque build : l'app se met à jour sans désinstaller
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: pepehtube-debug-key
+      - name: Créer la clé debug si absente
+        run: |
+          mkdir -p ~/.android
+          test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+      - name: Compiler l'APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepehTube-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

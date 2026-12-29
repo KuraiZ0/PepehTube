@@ -30,7 +30,7 @@
         @click="historyBack"
       />
       <FtIconButton
-        class="navIconButton"
+        class="navIconButton forwardButton"
         :disabled="isArrowForwardDisabled"
         :class="{ arrowDisabled: isArrowForwardDisabled }"
         :icon="['fas', 'arrow-right']"
@@ -73,12 +73,7 @@
         :title="headerLogoTitle"
         :to="landingPage"
       >
-        <div
-          class="logoIcon"
-        />
-        <div
-          class="logoText"
-        />
+        <span class="logoName">{{ APP_NAME }}</span>
       </RouterLink>
     </div>
     <div class="middle">
@@ -132,12 +127,15 @@ import FtProfileSelector from '../FtProfileSelector/FtProfileSelector.vue'
 import FtIconButton from '../FtIconButton/FtIconButton.vue'
 
 import store from '../../store/index'
+import packageDetails from '../../../../package.json'
 
 import { KeyboardShortcuts, MOBILE_WIDTH_THRESHOLD, SEARCH_RESULTS_DISPLAY_LIMIT } from '../../../constants'
 import { debounce, localizeAndAddKeyboardShortcutToActionTitle, openInternalPath } from '../../helpers/utils'
 import { translateWindowTitle } from '../../helpers/strings'
 import { clearLocalSearchSuggestionsSession, getLocalClip, getLocalSearchSuggestions } from '../../helpers/api/local'
 import { getClipInvidious, getInvidiousSearchSuggestions } from '../../helpers/api/invidious'
+
+const APP_NAME = packageDetails.productName
 
 const { t } = useI18n()
 const router = useRouter()

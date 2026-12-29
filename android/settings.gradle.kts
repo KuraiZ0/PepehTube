@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FreeTube Android"
+rootProject.name = "PepehTube"
 include(":app")
  

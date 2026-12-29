@@ -83,15 +83,27 @@
   }
 }
 
-@media only screen and (width <= 400px) {
+@media only screen and (width <= 680px) {
   /* Show settings in more dropdown on smaller screens */
   .smallMobileOnlyShow {
     display: block;
   }
 }
 
-@media only screen and (width > 400px) {
+@media only screen and (width > 680px) {
   .smallMobileOnlyShow {
     display: none;
+  }
+}
+
+/* Aligne « Plus » sur les autres onglets */
+@media only screen and (width <= 680px) {
+  .moreOptionNav .navIcon {
+    margin-block-start: 0.3em;
+  }
+
+  .moreOptionNav:hover:not(:active) {
+    background-color: transparent;
+    color: inherit;
   }
 }

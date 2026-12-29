@@ -1,14 +1,9 @@
 <template>
   <div>
     <FtCard class="card">
-      <h2>
-        <FontAwesomeIcon
-          :icon="['fas', 'rss']"
-          class="subscriptionIcon"
-        />
-        {{ $t("Subscriptions.Subscriptions") }}
-      </h2>
+      <ProfileChips />
       <FtFlexBox
+        v-if="visibleTabs.length > 1"
         class="tabs"
         role="tablist"
         :aria-label="$t('Subscriptions.Subscriptions Tabs')"
@@ -130,6 +125,7 @@ import { computed, ref, useTemplateRef, watch } from 'vue'
 
 import FtCard from '../../components/ft-card/ft-card.vue'
 import FtFlexBox from '../../components/ft-flex-box/ft-flex-box.vue'
+import ProfileChips from '../../components/ProfileChips/ProfileChips.vue'
 import SubscriptionsVideos from '../../components/SubscriptionsVideos.vue'
 import SubscriptionsLive from '../../components/SubscriptionsLive.vue'
 import SubscriptionsShorts from '../../components/SubscriptionsShorts.vue'
