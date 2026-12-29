@@ -7,7 +7,6 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import io.freetubeapp.freetube.helpers.spoofDesktopUserAgent
 import io.freetubeapp.freetube.javascript.BotGuardJavascriptInterface
 import io.freetubeapp.freetube.javascript.consoleLog
 import org.json.JSONObject
@@ -22,8 +21,6 @@ class BotGuardWebView @JvmOverloads constructor(
     val jsInterface = BotGuardJavascriptInterface()
     init {
       clearCache(true)
-      // même identité que la page principale, sinon YouTube peut refuser le jeton (403)
-      spoofDesktopUserAgent()
       @SuppressLint("SetJavaScriptEnabled")
       settings.javaScriptEnabled = true
       @Suppress("DEPRECATION")

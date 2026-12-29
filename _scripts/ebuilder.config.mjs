@@ -49,6 +49,10 @@ export default {
       width: 540,
     }
   },
+  // Arch / EndeavourOS : la liste par défaut contient des paquets disparus
+  pacman: {
+    depends: ['gtk3', 'nss', 'alsa-lib', 'libxss', 'libxtst', 'at-spi2-core', 'libsecret', 'libnotify', 'xdg-utils']
+  },
   linux: {
     category: 'AudioVideo;Video;Player;Feed;Network',
     icon: '_icons/icon.svg',
