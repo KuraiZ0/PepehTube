@@ -1,7 +1,7 @@
 <template>
   <nav
     class="topNav"
-    :class="{ topNavBarColor: barColor }"
+    :class="{ topNavBarColor: barColor, isHome }"
   >
     <div class="side">
       <button
@@ -73,7 +73,7 @@
         :title="headerLogoTitle"
         :to="landingPage"
       >
-        <span class="logoName">{{ APP_NAME }}</span>
+        <span class="logoName">{{ isHome ? t('PepehTube.Latest') : APP_NAME }}</span>
       </RouterLink>
     </div>
     <div class="middle">
@@ -160,6 +160,9 @@ const barColor = computed(() => store.getters.getBarColor)
 const expandCollapseSideBarLabel = computed(() => {
   return store.getters.getIsSideNavOpen ? t('Compact side navigation') : t('Expand side navigation')
 })
+
+// Sur l'accueil : grand titre, sans flèche retour
+const isHome = computed(() => route.path === '/subscriptions')
 
 const landingPage = computed(() => '/' + store.getters.getLandingPage)
 

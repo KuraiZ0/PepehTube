@@ -85,6 +85,7 @@
       position: relative;
 
       .videoThumbnail {
+        display: block;
         inline-size: 100%;
       }
 
@@ -101,8 +102,8 @@
         align-items: center;
         gap: 20px;
         padding: 10px;
-        border-radius: 20px;
-        background-color: rgb(0 0 0 / 90%);
+        border-radius: 14px;
+        background-color: rgb(0 0 0 / 85%);
         color: #fff;
       }
 
@@ -124,7 +125,11 @@
         }
 
         .errorIcon {
-          font-size: 60px;
+          font-size: 28px;
+        }
+
+        .errorMessage {
+          font-size: 14px;
         }
       }
     }
@@ -210,5 +215,47 @@
     .infoArea {
       scroll-margin-block-start: 76px;
     }
+  }
+}
+
+// Téléphone : la vidéo touche les bords de l'écran
+@media only screen and (width <= 680px) {
+  .videoLayout {
+    .videoArea {
+      position: relative;
+      margin-block-start: -20px;
+      margin-inline: -16px;
+    }
+
+    .infoArea,
+    .sidebarArea {
+      margin-inline: 4px;
+    }
+
+    .watchVideo {
+      margin-block: 0 12px;
+      padding-inline: 0;
+    }
+  }
+}
+
+.backButton {
+  display: none;
+
+  @media only screen and (width <= 680px) {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 0;
+    border-radius: 22px;
+    background-color: rgb(0 0 0 / 65%);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
   }
 }

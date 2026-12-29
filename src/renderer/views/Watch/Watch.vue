@@ -15,6 +15,13 @@
       v-if="(isFamilyFriendly || !showFamilyFriendlyOnly)"
       class="videoArea"
     >
+      <button
+        class="backButton"
+        :aria-label="$t('Back')"
+        @click="$router.back()"
+      >
+        <font-awesome-icon :icon="['fas', 'arrow-left']" />
+      </button>
       <div class="videoAreaMargin">
         <ft-shaka-video-player
           v-if="!isLoading && (!isUpcoming || playabilityStatus === 'OK') && !errorMessage"

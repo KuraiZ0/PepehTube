@@ -204,20 +204,20 @@ it can be safely elided. This looks quite pleasant on this theme. */
 }
 
 .black {
-  --primary-text-color: #eee;
-  --secondary-text-color: #ddd;
-  --tertiary-text-color: #eee;
-  --title-color: #eee;
+  --primary-text-color: #fff;
+  --secondary-text-color: #c9c9ce;
+  --tertiary-text-color: #a5a5ab;
+  --title-color: #fff;
   --bg-color: #000;
   --favorite-icon-color: #0f0;
   --card-bg-color: #000;
-  --secondary-card-bg-color: rgb(0 0 0 / 75%);
+  --secondary-card-bg-color: #1c1c1e;
   --scrollbar-color: #515151;
   --scrollbar-color-hover: #424242;
   --side-nav-color: #000;
-  --side-nav-hover-color: #212121;
-  --side-nav-active-color: #303030;
-  --search-bar-color: #262626;
+  --side-nav-hover-color: #1c1c1e;
+  --side-nav-active-color: #2c2c2e;
+  --search-bar-color: #1c1c1e;
 }
 
 .nordic {
@@ -2163,4 +2163,21 @@ a:visited {
 /* stylelint-disable-next-line selector-no-qualifying-type */
 body:has(.prompt) {
   overflow: hidden;
+}
+
+/* Cinéma : blanc sur noir */
+.mainWhite {
+  --primary-color: #fff;
+  --primary-color-hover: #dcdce0;
+  --primary-color-active: #c4c4ca;
+  --text-with-main-color: #000;
+}
+
+.secWhite {
+  --accent-color-rgb: 255 255 255;
+  --accent-color-hover: #dcdce0;
+  --accent-color-active: #c4c4ca;
+  --accent-color-light: #fff;
+  --accent-color-visited: #dcdce0;
+  --text-with-accent-color: #000;
 }

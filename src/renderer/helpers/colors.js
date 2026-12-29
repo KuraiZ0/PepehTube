@@ -88,6 +88,7 @@ export const colors = [
   { name: 'SolarizedBlue', value: '#268bd2' },
   { name: 'SolarizedCyan', value: '#2aa198' },
   { name: 'SolarizedGreen', value: '#859900' },
+  { name: 'White', value: '#FFFFFF' }
 ]
 
 export function getRandomColorClass() {

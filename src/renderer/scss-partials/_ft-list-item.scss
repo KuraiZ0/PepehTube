@@ -94,7 +94,7 @@ $grid-mode-grab-bar-padding: 1em;
     .thumbnailLink {
       display: flex;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 14px;
     }
 
     .thumbnailImage {
@@ -270,6 +270,8 @@ $grid-mode-grab-bar-padding: 1em;
       }
 
       .channelName {
+        text-decoration: none;
+
         @include low-contrast-when-watched(var(--secondary-text-color));
       }
     }
@@ -443,6 +445,49 @@ $grid-mode-grab-bar-padding: 1em;
 
 .live {
   text-transform: uppercase;
+}
+
+// Téléphone : grandes miniatures, titres larges
+@media only screen and (width <= 680px) {
+  .ft-list-item.grid {
+    min-block-size: 0;
+    padding-block: 0 26px;
+    padding-inline: 0;
+
+    .videoThumbnail .thumbnailLink {
+      border-radius: 0;
+    }
+
+    .videoThumbnail .playlistIcons {
+      display: none;
+    }
+
+    .videoDuration {
+      margin-block: 0 12px;
+      margin-inline: 0 12px;
+      background-color: #000;
+      font-size: 13px;
+      opacity: 1;
+      padding-block: 4px;
+      padding-inline: 8px;
+    }
+
+    .info {
+      padding-inline: 20px 12px;
+    }
+
+    .title {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .infoLine {
+      color: var(--tertiary-text-color);
+      font-size: 14px;
+      margin-block-start: 6px;
+    }
+  }
 }
 
 // we use h3 for semantic reasons but don't want to keep the h3 style

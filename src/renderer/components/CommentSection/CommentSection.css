@@ -12,9 +12,8 @@
 .getCommentsTitle {
   padding-block: 8px;
   text-align: center;
-  text-decoration: underline;
   cursor: pointer;
-  color: var(--title-color);
+  color: var(--primary-color);
 }
 
 .noCommentMsg {

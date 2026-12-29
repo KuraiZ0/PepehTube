@@ -15,8 +15,8 @@
           hasProfileDropdownToggle: isProfileDropdownEnabled,
           dropdownOpened: isProfileDropdownOpen
         }"
-        background-color="var(--primary-color)"
-        text-color="var(--text-with-main-color)"
+        :background-color="buttonBackground"
+        :text-color="buttonColor"
         @click="handleSubscription(activeProfile)"
       />
       <FtPrompt
@@ -33,8 +33,8 @@
         :title="isProfileDropdownOpen ? $t('Profile.Close Profile Dropdown') : $t('Profile.Open Profile Dropdown')"
         class="profileDropdownToggle"
         :class="{ dropdownOpened: isProfileDropdownOpen}"
-        background-color="var(--primary-color)"
-        text-color="var(--text-with-main-color)"
+        :background-color="buttonBackground"
+        :text-color="buttonColor"
         :aria-expanded="isProfileDropdownOpen"
         @click="toggleProfileDropdown"
       >
@@ -183,8 +183,13 @@ const hideChannelSubscriptions = computed(() => {
   return store.getters.getHideChannelSubscriptions
 })
 
+// Couleur vive pour s'abonner, neutre une fois abonné
+const isSubscribed = computed(() => isProfileSubscribed(activeProfile.value))
+const buttonBackground = computed(() => isSubscribed.value ? 'var(--search-bar-color)' : 'var(--primary-color)')
+const buttonColor = computed(() => isSubscribed.value ? 'var(--primary-text-color)' : 'var(--text-with-main-color)')
+
 const subscribedText = computed(() => {
-  let subscribedValue = (isProfileSubscribed(activeProfile.value) ? t('Channel.Unsubscribe') : t('Channel.Subscribe'))
+  let subscribedValue = (isProfileSubscribed(activeProfile.value) ? t('PepehTube.Subscribed') : t('Channel.Subscribe'))
   if (props.subscriptionCountText !== '' && !hideChannelSubscriptions.value) {
     subscribedValue += ' ' + props.subscriptionCountText
   }

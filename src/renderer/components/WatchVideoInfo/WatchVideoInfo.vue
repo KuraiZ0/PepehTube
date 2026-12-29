@@ -30,22 +30,14 @@
     </div>
     <div class="videoMetrics">
       <div class="datePublishedAndViewCount">
-        {{ publishedString }} {{ dateString }}
+        <span
+          v-if="isLiveContent"
+        >{{ publishedString }}</span> {{ dateString }}
         <template
           v-if="!hideVideoViews"
         >
           <span class="seperator">• </span><span class="videoViews">{{ parsedViewCount }}</span>
         </template>
-      </div>
-      <div
-        v-if="!hideVideoLikesAndDislikes"
-        class="likeBarContainer"
-      >
-        <div
-          class="likeSection"
-        >
-          <span class="likeCount"><FontAwesomeIcon :icon="['fas', 'thumbs-up']" /> {{ parsedLikeCount }}</span>
-        </div>
       </div>
     </div>
     <div class="videoButtons">
@@ -67,7 +59,7 @@
             >
           </component>
         </div>
-        <div>
+        <div class="channelText">
           <div
             v-if="!hideUploader"
           >
@@ -80,36 +72,60 @@
             >
               {{ channelName }}
             </component>
+            <span class="subscriberCount">{{ subscriptionCountText }}</span>
           </div>
           <FtSubscribeButton
             v-if="!hideUnsubscribeButton"
             :channel-id="channelId"
             :channel-name="channelName"
             :channel-thumbnail="channelThumbnail"
-            :subscription-count-text="subscriptionCountText"
+            subscription-count-text=""
           />
         </div>
       </div>
       <div class="videoOptions">
+        <div
+          v-if="!hideVideoLikesAndDislikes"
+          class="likePill"
+        >
+          <FontAwesomeIcon :icon="['fas', 'thumbs-up']" />
+          <span>{{ parsedLikeCount }}</span>
+        </div>
         <span class="videoOptionsMobileRow">
-          <FtIconButton
+          <div
             v-if="showPlaylists && !isUpcoming"
-            :title="t('User Playlists.Add to Playlist')"
-            :icon="['fas', 'plus']"
-            theme="base"
-            @click="togglePlaylistPrompt"
-          />
-          <FtIconButton
+            class="action"
+          >
+            <FtIconButton
+              :title="t('User Playlists.Add to Playlist')"
+              :icon="['fas', 'plus']"
+              theme="base"
+              @click="togglePlaylistPrompt"
+            />
+            <span
+              class="actionLabel"
+              aria-hidden="true"
+            >{{ t('PepehTube.Save') }}</span>
+          </div>
+          <div
             v-if="isQuickBookmarkEnabled"
-            :title="quickBookmarkIconText"
-            :icon="isInQuickBookmarkPlaylist ? ['fas', 'check'] : ['fas', 'bookmark']"
-            class="quickBookmarkVideoIcon"
-            :class="{
-              bookmarked: isInQuickBookmarkPlaylist,
-            }"
-            :theme="quickBookmarkIconTheme"
-            @click="toggleQuickBookmarked"
-          />
+            class="action"
+          >
+            <FtIconButton
+              :title="quickBookmarkIconText"
+              :icon="isInQuickBookmarkPlaylist ? ['fas', 'check'] : ['fas', 'bookmark']"
+              class="quickBookmarkVideoIcon"
+              :class="{
+                bookmarked: isInQuickBookmarkPlaylist,
+              }"
+              :theme="quickBookmarkIconTheme"
+              @click="toggleQuickBookmarked"
+            />
+            <span
+              class="actionLabel"
+              aria-hidden="true"
+            >{{ t('PepehTube.Favorite') }}</span>
+          </div>
           <FtIconButton
             v-if="canSaveWatchedProgress && watchedProgressSavingInSemiAutoMode"
             :title="t('Video.Save Watched Progress')"
@@ -125,26 +141,48 @@
             theme="secondary"
             @click="handleExternalPlayer"
           />
-          <FtIconButton
+          <div
             v-if="!isUpcoming"
-            :title="t('Change Format.Change Media Formats')"
-            theme="secondary"
-            :icon="['fas', 'file-video']"
-            :dropdown-options="formatTypeOptions"
-            @click="changeFormat"
-          />
-          <FtIconButton
-            :title="t('Video.Reload Page')"
-            :icon="['fas', 'rotate-right']"
-            theme="secondary"
-            @click="reloadPlayer"
-          />
-          <FtShareButton
+            class="action"
+          >
+            <FtIconButton
+              :title="t('Change Format.Change Media Formats')"
+              theme="secondary"
+              :icon="['fas', 'file-video']"
+              :dropdown-options="formatTypeOptions"
+              @click="changeFormat"
+            />
+            <span
+              class="actionLabel"
+              aria-hidden="true"
+            >{{ t('PepehTube.Format') }}</span>
+          </div>
+          <div class="action">
+            <FtIconButton
+              :title="t('Video.Reload Page')"
+              :icon="['fas', 'rotate-right']"
+              theme="secondary"
+              @click="reloadPlayer"
+            />
+            <span
+              class="actionLabel"
+              aria-hidden="true"
+            >{{ t('PepehTube.Reload') }}</span>
+          </div>
+          <div
             v-if="!hideSharingActions"
-            :id="id"
-            :get-timestamp="getTimestamp"
-            :playlist-id="playlistId"
-          />
+            class="action"
+          >
+            <FtShareButton
+              :id="id"
+              :get-timestamp="getTimestamp"
+              :playlist-id="playlistId"
+            />
+            <span
+              class="actionLabel"
+              aria-hidden="true"
+            >{{ t('PepehTube.Share') }}</span>
+          </div>
         </span>
       </div>
     </div>

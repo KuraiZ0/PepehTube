@@ -29,7 +29,25 @@
   .floatingRefreshSection,
   .floatingRefreshSection.sideNavOpen,
   .floatingRefreshSection.hideLabelsSideBar {
-    inline-size: 100%;
+    inset-block: auto 96px;
+    inset-inline-end: 14px;
+    inline-size: auto;
+    padding: 0;
     border-inline-start: none;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .lastRefreshTimestamp {
+    display: none;
+  }
+
+  .refreshButton :deep(.iconButton) {
+    inline-size: 48px;
+    block-size: 48px;
+    border-radius: 24px;
+    background-color: var(--search-bar-color);
+    color: var(--primary-text-color);
+    font-size: 18px !important;
   }
 }

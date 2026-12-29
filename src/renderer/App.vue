@@ -7,7 +7,8 @@
       isLocaleRightToLeft: isLocaleRightToLeft,
       isSideNavOpen: isSideNavOpen,
       hideLabelsSideBar: hideLabelsSideBar && !isSideNavOpen,
-      noTapHighlight: !tapHighlight
+      noTapHighlight: !tapHighlight,
+      isWatch: route.path.startsWith('/watch/')
     }"
   >
     <TopNav

@@ -7,8 +7,9 @@
 }
 
 .description {
-  font-family: Roboto, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  font-size: 17px;
+  font-family: Sora, Roboto, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  font-size: 15px;
+  line-height: 1.45;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -27,7 +28,8 @@
 .videoDescription.short .descriptionStatus {
   position: absolute;
   inset-block-end: calc(1lh + 12px);
-  padding-block: 2px;
+  padding-block: 0;
+  font-weight: bold;
   inset-inline-end: 16px;
   padding-inline-start: 40px;
   background: linear-gradient(270deg, var(--card-bg-color) 75%, transparent 100%);
@@ -81,4 +83,23 @@
 
 .contentDisclosureItem + .contentDisclosureItem {
   margin-block-start: 12px;
+}
+
+/* Bloc gris arrondi, comme YouTube */
+@media only screen and (width <= 680px) {
+  .videoDescription.videoDescription {
+    padding: 12px !important;
+    border-radius: 12px;
+    background-color: var(--search-bar-color);
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .videoDescription.short .descriptionStatus {
+    inset-block-end: 12px;
+    inset-inline-end: 12px;
+    background: var(--search-bar-color);
+  }
 }

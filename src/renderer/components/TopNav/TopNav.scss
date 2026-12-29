@@ -169,7 +169,7 @@
       font-size: 19px;
       font-weight: bold;
       letter-spacing: -0.3px;
-      color: var(--primary-color);
+      color: var(--primary-text-color);
 
       @include top-nav-is-colored {
         color: inherit;
@@ -206,5 +206,39 @@
     .searchInput {
       flex: 1;
     }
+  }
+}
+
+@media only screen and (width <= 680px) {
+  .topNav > .side:first-child {
+    flex: 1;
+  }
+
+  .middle {
+    flex: 0;
+  }
+
+  .side .logo {
+    order: 1;
+    padding-inline: 8px;
+  }
+
+  .side .navSearchButton {
+    order: 2;
+    inline-size: 44px;
+    block-size: 44px;
+    margin-inline: auto 8px;
+    background-color: var(--search-bar-color);
+  }
+
+  .arrowDisabled,
+  .topNav.isHome .navIconButton,
+  .topNav > .profiles {
+    display: none;
+  }
+
+  .topNav.isHome .logoName {
+    font-size: 25px;
+    letter-spacing: -0.8px;
   }
 }

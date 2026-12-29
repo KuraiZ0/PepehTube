@@ -43,12 +43,13 @@
 @media only screen and (width <= 680px) {
   .card {
     inline-size: auto;
-    margin-inline: 0;
-    padding-inline: 8px;
+    margin-block: -36px 100px;
+    margin-inline: -16px;
+    padding: 0;
   }
 
   .tab {
-    padding: 10px;
-    font-size: 1em;
+    padding: 8px;
+    font-size: 14px;
   }
 }

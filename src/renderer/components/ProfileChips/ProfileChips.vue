@@ -10,7 +10,7 @@
       dir="auto"
       @click="selectProfile(profile._id)"
     >
-      {{ profile._id === MAIN_PROFILE_ID ? t('Profile.All Channels') : profile.name }}
+      {{ profile._id === MAIN_PROFILE_ID ? t('PepehTube.All') : profile.name }}
     </button>
     <RouterLink
       class="chip"

@@ -291,9 +291,60 @@
   color: var(--primary-color);
 }
 
+/* Téléphone : menu flottant blanc */
 @media only screen and (width <= 680px) {
   .sideNav {
-    justify-content: space-around;
+    z-index: 4;
+    inset-block: auto 20px;
+    inset-inline: 50% auto;
+    inline-size: 310px;
+    block-size: 60px;
+    box-sizing: border-box;
     flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 6px;
+    border-radius: 30px;
+    background-color: #fff;
+    color: #000;
+    overflow: visible;
+    transform: translateX(-50%);
+  }
+
+  .navLabel {
+    display: none;
+  }
+
+  .sideNav .navOption {
+    display: grid;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 48px;
+    min-block-size: 0;
+    padding: 0;
+    margin: 0;
+    border-radius: 24px;
+  }
+
+  .sideNav .navOption.mobileHidden {
+    display: none;
+  }
+
+  .sideNav .navOption:hover {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .sideNav .navOption.router-link-active {
+    background-color: #000;
+    color: #fff;
+  }
+
+  .thumbnailContainer {
+    margin: 0;
+  }
+
+  .navIcon {
+    block-size: 1.2em;
   }
 }

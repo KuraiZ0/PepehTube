@@ -96,14 +96,52 @@
   }
 }
 
-/* Aligne « Plus » sur les autres onglets */
+/* Dans le menu flottant */
 @media only screen and (width <= 680px) {
-  .moreOptionNav .navIcon {
-    margin-block-start: 0.3em;
+  .moreOptionNav {
+    display: grid;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 48px;
+    min-block-size: 0;
+    padding: 0;
   }
 
-  .moreOptionNav:hover:not(:active) {
+  .moreOptionNav:hover {
     background-color: transparent;
     color: inherit;
+  }
+
+  .moreOptionNav .navIcon {
+    margin: 0;
+    block-size: 1.2em;
+  }
+
+  .moreOptionNav .navLabel {
+    display: none;
+  }
+
+  .moreOptionContainer {
+    inset-block-end: 72px;
+    inset-inline-end: 0;
+    inline-size: auto;
+    padding: 8px;
+    border-radius: 20px;
+    background-color: #1c1c1e;
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .moreOptionContainer .navOption {
+    inline-size: 96px;
+    block-size: 44px;
+  }
+}
+
+@media only screen and (width <= 680px) {
+  /* Doublons des autres boutons du menu */
+  .sideNavMoreOptions > hr,
+  .sideNavMoreOptions > .navOption:not(.moreOptionNav) {
+    display: none;
   }
 }

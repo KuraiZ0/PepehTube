@@ -1,14 +1,10 @@
 .buttonList {
-  margin: 5px;
-  margin-block-end: 10px;
-  border-radius: 4px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
   block-size: fit-content;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 50%);
   display: flex;
   flex-wrap: nowrap;
-
-  /* addresses odd clipping behavior when adjusting window size */
-  background-color: var(--primary-color);
 }
 
 .ftSubscribeButton {
@@ -40,9 +36,9 @@
 }
 
 .subscribeButton.hasProfileDropdownToggle {
-  min-inline-size: 100px;
+  min-inline-size: 80px;
   padding-inline: 5px;
-  border-inline-end: 2px solid var(--primary-color-active) !important;
+  border-inline-end: 1px solid var(--tertiary-text-color) !important;
   border-start-end-radius: 0;
   border-end-end-radius: 0;
   box-sizing: content-box;
@@ -70,8 +66,9 @@
   display: inline;
   font-size: 12px;
   max-block-size: 200px;
-  margin-block: -10px 0;
-  margin-inline: 5px 0;
+  margin-block: 4px 0;
+  margin-inline: 0;
+  border-radius: 12px;
   overflow-y: scroll;
   position: absolute;
   text-align: center;
@@ -79,7 +76,7 @@
   z-index: 3;
 
   /* accounts for parent's left and right margins */
-  inline-size: calc(100% - 10px);
+  inline-size: 100%;
 }
 
 .profileList {

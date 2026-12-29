@@ -1259,3 +1259,13 @@ KeyboardShortcutPrompt:
   End: Seek to the end of the video
   Skip to Next Video: Skip to the next video in a playlist or next recommended video
   Skip to Previous Video: Skip to the previous video in a playlist
+PepehTube:
+  Subscribed: Subscribed
+  All: 'All'
+  White: 'White'
+  Latest: 'Latest'
+  Save: 'Save'
+  Favorite: 'Favorite'
+  Format: 'Format'
+  Reload: 'Reload'
+  Share: 'Share'

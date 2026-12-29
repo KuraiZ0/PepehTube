@@ -90,5 +90,6 @@ export function useColorTranslations() {
     t('Settings.Theme Settings.Main Color Theme.Solarized Blue'),
     t('Settings.Theme Settings.Main Color Theme.Solarized Cyan'),
     t('Settings.Theme Settings.Main Color Theme.Solarized Green'),
+    t('PepehTube.White'),
   ])
 }
