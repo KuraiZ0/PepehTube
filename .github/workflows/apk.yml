@@ -40,7 +40,7 @@ jobs:
           aapt=$(ls $ANDROID_HOME/build-tools/*/aapt | tail -1)
           apk=android/app/build/outputs/apk/release/app-release.apk
           $aapt dump badging $apk > badging.txt
-          ! grep application-debuggable badging.txt
+          if grep application-debuggable badging.txt; then exit 1; fi
           cp $apk PepehTube.apk
       - uses: actions/upload-artifact@v4
         with:
