@@ -16,7 +16,7 @@
     android:xlargeScreens="true" />
 
   <application
-    android:allowBackup="true"
+    android:allowBackup="false"
     android:dataExtractionRules="@xml/data_extraction_rules"
     android:fullBackupContent="@xml/backup_rules"
     android:icon="@mipmap/ic_launcher"
@@ -35,14 +35,7 @@
     </service>
 
     <receiver android:name=".MediaControlsReceiver"
-      android:exported="true">
-      <intent-filter>
-        <action android:name="play" />
-        <action android:name="pause" />
-        <action android:name="previous" />
-        <action android:name="next" />
-      </intent-filter>
-    </receiver>
+      android:exported="false" />
 
     <activity
       android:name=".MainActivity"

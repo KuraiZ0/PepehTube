@@ -34,11 +34,19 @@ jobs:
           mkdir -p ~/.android
           test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: Compiler l'APK
-        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+        run: cd android && chmod +x gradlew && ./gradlew assembleRelease
+      - name: Vérifier que l'APK n'est pas débogable
+        run: |
+          aapt=$(ls $ANDROID_HOME/build-tools/*/aapt | tail -1)
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          $aapt dump badging $apk > badging.txt
+          ! grep application-debuggable badging.txt
+          cp $apk PepehTube.apk
       - uses: actions/upload-artifact@v4
         with:
           name: PepehTube-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: PepehTube.apk
+          if-no-files-found: error
 
   linux:
     runs-on: ubuntu-latest

@@ -10,6 +10,7 @@ import io.freetubeapp.freetube.activities.FreeTubeActivity
 import io.freetubeapp.freetube.helpers.MediaSessionFacade
 import io.freetubeapp.freetube.helpers.Promise
 import io.freetubeapp.freetube.helpers.SabrProxy
+import io.freetubeapp.freetube.helpers.openSafeLink
 import io.freetubeapp.freetube.helpers.WriteMode
 import io.freetubeapp.freetube.helpers.getDataDirectory
 import io.freetubeapp.freetube.helpers.getFileName
@@ -314,9 +315,7 @@ class FreeTubeJavaScriptInterface(
 
   @JavascriptInterface
   fun openExternalLink(url: String) {
-    context.startActivity(
-      Intent(Intent.ACTION_VIEW, url.toUri())
-    )
+    context.openSafeLink(url.toUri())
   }
 
   @JavascriptInterface

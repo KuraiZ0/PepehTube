@@ -2,7 +2,6 @@ package io.freetubeapp.freetube.webviews
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.view.View
@@ -17,6 +16,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import io.freetubeapp.freetube.R
 import io.freetubeapp.freetube.activities.FreeTubeActivity
 import io.freetubeapp.freetube.helpers.SabrProxy
+import io.freetubeapp.freetube.helpers.openSafeLink
 import io.freetubeapp.freetube.helpers.WindowInsetsControllerWrapper
 import io.freetubeapp.freetube.helpers.spoofDesktopUserAgent
 import io.freetubeapp.freetube.javascript.FreeTubeJavaScriptInterface
@@ -86,9 +86,7 @@ class FreeTubeWebView (
           return true
         }
         // send all requests to a real web browser
-        context.startActivity(
-          Intent(Intent.ACTION_VIEW, request?.url)
-        )
+        request?.url?.let { context.openSafeLink(it) }
         return true
       }
     }

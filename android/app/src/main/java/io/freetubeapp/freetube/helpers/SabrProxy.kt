@@ -39,6 +39,8 @@ object SabrProxy {
       val connection = url.openConnection() as HttpURLConnection
       connection.connectTimeout = 15000
       connection.readTimeout = 30000
+      // ne pas suivre une redirection hors de googlevideo.com
+      connection.instanceFollowRedirects = false
       connection.requestMethod = "POST"
       connection.doOutput = true
       connection.setRequestProperty("User-Agent", userAgent)

@@ -35,6 +35,8 @@
           class="thumbnailImage"
           :class="{ blur: blurThumbnails }"
           alt=""
+          @load="checkThumbnail"
+          @error="checkThumbnail"
         >
       </RouterLink>
       <div
@@ -301,7 +303,7 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
@@ -774,6 +776,18 @@ function handleOptionsClick(option) {
   }
 }
 
+// Grande miniature (1280x720) ; toutes les vidéos ne l'ont pas
+const hdThumbnailMissing = ref(false)
+watch(id, () => { hdThumbnailMissing.value = false })
+
+/** @param {Event} event */
+function checkThumbnail(event) {
+  // YouTube renvoie une petite image grise (120px) quand la grande n'existe pas
+  if (event.type === 'error' || event.target.naturalWidth <= 120) {
+    hdThumbnailMissing.value = true
+  }
+}
+
 const thumbnail = computed(() => {
   if (thumbnailPreference.value === 'hidden') {
     return thumbnailPlaceholder
@@ -798,7 +812,7 @@ const thumbnail = computed(() => {
     case 'end':
       return `${baseUrl}/vi/${id.value}/mq3.jpg`
     default:
-      return `${baseUrl}/vi/${id.value}/mqdefault.jpg`
+      return `${baseUrl}/vi/${id.value}/${hdThumbnailMissing.value ? 'mqdefault' : 'hq720'}.jpg`
   }
 })
 
